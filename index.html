@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4fa9b5">
+<meta name="theme-color" content="#cfeaee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Atendimentos">
@@ -11,111 +11,144 @@
 <title>Caprisse · Meus atendimentos</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fcf8f5;--card:#ffffff;--ink:#2f5a63;--muted:#85999d;--aqua:#6bb9c4;--aqua-soft:#e8f4f6;--blush:#f8e4e2;--blush-ink:#a8636d;--line:#f0e6df;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14262a;--card:#1c3338;--ink:#e6f3f4;--muted:#93b0b4;--aqua:#6cc3cf;--aqua-soft:#234349;--blush:#4a2f35;--blush-ink:#f0c4cb;--line:#2b464b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14262a;--card:#1c3338;--ink:#e6f3f4;--muted:#93b0b4;--aqua:#6cc3cf;--aqua-soft:#234349;--blush:#4a2f35;--blush-ink:#f0c4cb;--line:#2b464b;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Quicksand','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;line-height:1.5}
-.wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
-header{text-align:center;padding:6px 0 14px}
-.brand{font-family:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:3.2rem;font-weight:400;color:var(--aqua);margin:0;line-height:1.1}
-.tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:2px}
-.tabs{display:flex;gap:6px;background:var(--aqua-soft);padding:5px;border-radius:999px;margin-bottom:16px}
-.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;font-weight:600;padding:9px 4px;border-radius:999px;cursor:pointer}
-.tabs button.on{background:var(--card);color:var(--aqua);box-shadow:0 2px 8px rgba(107,185,196,.2)}
+:root{--bg1:#d3ecf0;--bg2:#fbe9e6;--bg3:#fdf7f1;--glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.85);--ink:#2c5760;--muted:#7a9398;--aqua:#5fb4c0;--aqua2:#8fd0d8;--aqua-soft:rgba(95,180,192,.14);--blush:#f6dcd9;--blush-ink:#a45f69;--line:rgba(44,87,96,.1);--shadow:0 10px 30px rgba(95,180,192,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#16363c;--bg2:#2b2430;--bg3:#14262a;--glass:rgba(28,51,56,.7);--glass-b:rgba(255,255,255,.12);--ink:#e8f4f5;--muted:#9bb5b9;--aqua:#6cc3cf;--aqua2:#4a9aa6;--aqua-soft:rgba(108,195,207,.16);--blush:#4a2f35;--blush-ink:#f0c4cb;--line:rgba(255,255,255,.1);--shadow:0 10px 30px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#16363c;--bg2:#2b2430;--bg3:#14262a;--glass:rgba(28,51,56,.7);--glass-b:rgba(255,255,255,.12);--ink:#e8f4f5;--muted:#9bb5b9;--aqua:#6cc3cf;--aqua2:#4a9aa6;--aqua-soft:rgba(108,195,207,.16);--blush:#4a2f35;--blush-ink:#f0c4cb;--line:rgba(255,255,255,.1);--shadow:0 10px 30px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%) fixed;color:var(--ink);font-family:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:14px 16px 130px}
+header{text-align:center;padding:4px 0 12px}
+.brand{font-family:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:3.1rem;color:var(--aqua);margin:0;line-height:1.1}
+.tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--muted)}
+.glass{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-b);border-radius:28px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
 h2{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;font-size:2rem;color:var(--aqua);margin:0 0 8px;text-align:center;line-height:1.2}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(107,185,196,.1)}
-.datebar,.mbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.datebar button,.mbar button{border:0;background:var(--aqua-soft);color:var(--aqua);border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
-.datelabel{text-align:center;flex:1}
-.datelabel b,.mbar b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.45rem;text-transform:capitalize}
-.mbar{margin-bottom:12px}.mbar b{flex:1;text-align:center}
-.datelabel button{all:unset;cursor:pointer;color:var(--aqua);font-size:.8rem;text-decoration:underline}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.svc{border:0;border-radius:20px;padding:15px 8px;cursor:pointer;background:var(--aqua);color:#fff;font-family:inherit;font-size:1.02rem;font-weight:600;display:flex;flex-direction:column;gap:1px;align-items:center;transition:transform .08s}
-.svc:active{transform:scale(.96)}
-.svc span{font-weight:500;font-size:.85rem;opacity:.95}
-.svc.both{grid-column:1/-1;background:var(--blush);color:var(--blush-ink)}
-.svc.promo{grid-column:1/-1;background:transparent;color:var(--blush-ink);border:1.5px dashed var(--blush-ink)}
-.stats{display:flex;gap:10px;margin-top:14px}
-.stat{flex:1;background:var(--aqua-soft);border-radius:18px;padding:12px;text-align:center}
-.stat small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.06em}
-.stat b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.7rem}
-ul{list-style:none;margin:10px 0 0;padding:0}
+.cap{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.3rem;text-transform:capitalize}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav .mid{flex:1;text-align:center}
+.nav button.arr,.mp,.mn{border:0;background:var(--aqua-soft);color:var(--aqua);border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+.link{all:unset;cursor:pointer;color:var(--aqua);font-size:.8rem;text-decoration:underline}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.chip{border:0;background:transparent;color:var(--ink);font:inherit;border-radius:18px;padding:8px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.chip .w{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.chip b{font-size:1.05rem}
+.chip small{font-size:.62rem;color:var(--muted);min-height:1em}
+.chip.today b{color:var(--aqua)}
+.chip.on{background:linear-gradient(160deg,var(--aqua),var(--aqua2));box-shadow:0 6px 14px rgba(95,180,192,.35)}
+.chip.on .w,.chip.on b,.chip.on small{color:#fff}
+.hero{text-align:center}
+.ringbox{position:relative;width:176px;height:176px;margin:4px auto 6px}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ringbox .bg{stroke:var(--aqua-soft)}
+.ringbox .fg{stroke:url(#g);transition:stroke-dashoffset .6s ease}
+.ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringc small{font-size:.75rem;color:var(--muted)}
+.ringc b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.4rem;line-height:1.1}
+.ringc.pop b{animation:pop .5s ease}
+@keyframes pop{40%{transform:scale(1.14)}}
+.sub{font-size:.88rem;color:var(--muted)}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.svc{border:1px solid var(--glass-b);border-radius:24px;padding:14px 8px;cursor:pointer;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:0;box-shadow:var(--shadow);transition:transform .1s}
+.svc i{font-style:normal;font-size:1.6rem;line-height:1.3}
+.svc span{font-weight:500;font-size:.85rem;color:var(--aqua)}
+.svc:active{transform:scale(.95)}
+.svc.both{grid-column:1/-1;background:linear-gradient(135deg,var(--aqua),var(--aqua2));color:#fff;border-color:transparent;flex-direction:row;justify-content:center;gap:10px;padding:16px}
+.svc.both span{color:#fff;opacity:.95}
+.svc.promo{grid-column:1/-1;background:var(--blush);color:var(--blush-ink);flex-direction:row;justify-content:center;gap:8px;padding:12px;border:1.5px dashed var(--blush-ink)}
+.svc.promo span{color:var(--blush-ink)}
+.svc.promo i{font-size:1.2rem}
+ul{list-style:none;margin:0;padding:0}
 li.row{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px dashed var(--line)}
 li.row:last-child{border-bottom:0}
-.row .n{flex:1}
-.row .t{color:var(--muted);font-size:.8rem}
-.row .v{font-weight:600;white-space:nowrap}
+.row .n{flex:1}.row .t{color:var(--muted);font-size:.8rem}.row .v{font-weight:600;white-space:nowrap}
 .x{border:0;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer;width:32px;height:32px;border-radius:50%}
 .x:hover{background:var(--blush);color:var(--blush-ink)}
-.empty{color:var(--muted);text-align:center;padding:14px 0 4px;font-size:.95rem}
-.total{background:linear-gradient(135deg,var(--aqua),#9ad4db);color:#fff;border-radius:22px;padding:16px;text-align:center}
+.empty{color:var(--muted);text-align:center;padding:12px 0;font-size:.92rem}
+.total{background:linear-gradient(135deg,var(--aqua),var(--aqua2));color:#fff;border-radius:22px;padding:16px;text-align:center;margin-bottom:10px}
 .total small{display:block;font-size:.8rem;opacity:.95}
 .total b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.5rem;line-height:1.1}
-.total div{font-size:.85rem;opacity:.95;margin-top:4px}
+.total div{font-size:.85rem;opacity:.95}
 .day{display:flex;width:100%;align-items:center;gap:10px;padding:10px 6px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left;border-radius:12px}
-.day:hover{background:var(--aqua-soft)}
-.day .d{flex:1;text-transform:capitalize}
-.day .c{color:var(--muted);font-size:.85rem}
-.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:8px}
+.day .d{flex:1;text-transform:capitalize}.day .c{color:var(--muted);font-size:.85rem}
+.goal{display:flex;gap:8px;align-items:center}
+.goal input{flex:1;min-width:0;border:1px solid var(--line);background:var(--aqua-soft);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit}
+.goal button{border:0;border-radius:16px;padding:10px 16px;background:var(--aqua);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.bar{height:8px;border-radius:99px;background:var(--aqua-soft);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--blush-ink));transition:width .5s}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(92%,420px);display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--glass-b);box-shadow:0 12px 32px rgba(44,87,96,.22);z-index:20}
+.dock button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;font-weight:600;padding:8px 2px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
+.dock button i{font-style:normal;font-size:1.15rem;line-height:1.2}
+.dock button.on{background:linear-gradient(160deg,var(--aqua),var(--aqua2));color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg3);border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font-size:.88rem;font-weight:600;transition:.25s;z-index:30;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;border-radius:99px;background:var(--aqua);color:#fff;font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <p class="brand">Caprisse</p>
-    <div class="tag">meus atendimentos</div>
-  </header>
-
-  <nav class="tabs">
-    <button class="on" data-tab="registrar">Registrar</button>
-    <button data-tab="lista">Atendimentos</button>
-    <button data-tab="resumo">Resumo</button>
-  </nav>
+  <header><p class="brand">Caprisse</p><div class="tag">meus atendimentos</div></header>
 
   <section id="tab-registrar">
-    <div class="card">
-      <div class="datebar">
-        <button id="prev" aria-label="Dia anterior">‹</button>
-        <div class="datelabel"><b id="dlabel"></b><button id="today">ir para hoje</button></div>
-        <button id="next" aria-label="Próximo dia">›</button>
+    <div class="glass">
+      <div class="nav">
+        <button class="arr" id="wprev" aria-label="Semana anterior">‹</button>
+        <div class="mid"><div class="cap" id="wlabel"></div><button class="link" id="today">ir para hoje</button></div>
+        <button class="arr" id="wnext" aria-label="Próxima semana">›</button>
       </div>
-      <div class="services">
-        <button class="svc" data-t="mao">Mão<span>R$16,00</span></button>
-        <button class="svc" data-t="pe">Pé<span>R$16,00</span></button>
-        <button class="svc both" data-t="pemao">Pé e Mão<span>R$32,00</span></button>
-        <button class="svc promo" data-t="promo">Pé e Mão · Promoção<span>R$26,50</span></button>
-      </div>
-      <div class="stats">
-        <div class="stat"><small>atendimentos</small><b id="dcount">0</b></div>
-        <div class="stat"><small>total do dia</small><b id="dtotal">R$0,00</b></div>
-      </div>
-      <ul id="dlist"></ul>
+      <div class="week" id="week"></div>
     </div>
+
+    <div class="glass hero">
+      <div class="ringbox" id="ringbox">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0d8"/><stop offset="1" stop-color="#e59aa6"/></linearGradient></defs>
+          <circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ring" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+        <div class="ringc" id="ringc"><small id="rdate"></small><b id="dtotal">R$0,00</b><small id="dcount"></small></div>
+      </div>
+      <div class="sub" id="rsub"></div>
+    </div>
+
+    <div class="services">
+      <button class="svc" data-t="mao"><i>💅</i>Mão<span>R$16,00</span></button>
+      <button class="svc" data-t="pe"><i>🦶</i>Pé<span>R$16,00</span></button>
+      <button class="svc both" data-t="pemao"><i>💖</i>Pé e Mão<span>R$32,00</span></button>
+      <button class="svc promo" data-t="promo"><i>✨</i>Pé e Mão · Promoção<span>R$26,50</span></button>
+    </div>
+
+    <div class="glass"><ul id="dlist"></ul></div>
   </section>
 
   <section id="tab-lista" hidden>
-    <div class="card">
+    <div class="glass">
       <h2>Atendimentos realizados</h2>
-      <div class="mbar"><button class="mp" aria-label="Mês anterior">‹</button><b class="ml"></b><button class="mn" aria-label="Próximo mês">›</button></div>
+      <div class="nav"><button class="mp" aria-label="Mês anterior">‹</button><div class="mid cap ml"></div><button class="mn" aria-label="Próximo mês">›</button></div>
       <ul id="llist"></ul>
     </div>
   </section>
 
   <section id="tab-resumo" hidden>
-    <div class="card">
+    <div class="glass">
       <h2>Meu resumo do mês</h2>
-      <div class="mbar"><button class="mp" aria-label="Mês anterior">‹</button><b class="ml"></b><button class="mn" aria-label="Próximo mês">›</button></div>
+      <div class="nav"><button class="mp" aria-label="Mês anterior">‹</button><div class="mid cap ml"></div><button class="mn" aria-label="Próximo mês">›</button></div>
       <div class="total"><small>total a receber no mês</small><b id="mtotal">R$0,00</b><div id="mbreak"></div></div>
       <div id="mdays"></div>
     </div>
+    <div class="glass">
+      <div class="cap" style="text-align:center;margin-bottom:8px">Minha meta do mês</div>
+      <div class="goal"><input id="goalin" type="number" inputmode="decimal" min="0" step="10" placeholder="Ex.: 2000"><button id="goalbtn">Salvar</button></div>
+      <div class="bar"><i id="gbar" style="width:0"></i></div>
+      <div class="sub" id="gtxt" style="margin-top:6px;text-align:center"></div>
+    </div>
   </section>
-
-  <p class="foot">Os dados ficam salvos neste aparelho. Use sempre o mesmo celular e navegador ♡</p>
 </div>
+
+<nav class="dock">
+  <button class="on" data-tab="registrar"><i>🌸</i>Registrar</button>
+  <button data-tab="lista"><i>📋</i>Atendimentos</button>
+  <button data-tab="resumo"><i>💎</i>Resumo</button>
+</nav>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo">Desfazer</button></div>
 
 <script>
 const SERVICES = {
@@ -124,105 +157,127 @@ const SERVICES = {
   pemao: {nome:'Pé e Mão',            label:'pé e mão',            valor:32,   plural:'pé e mão'},
   promo: {nome:'Pé e Mão (promoção)', label:'pé e mão (promoção)', valor:26.5, plural:'pé e mão em promoção'}
 };
-const KEY = 'caprisse-atendimentos-v1';
-const brl = n => 'R$' + n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const pad = n => String(n).padStart(2,'0');
-const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
-const ddmm = s => s.slice(8,10)+'/'+s.slice(5,7);
-const svc = t => SERVICES[t] || SERVICES.mao;
+const KEY='caprisse-atendimentos-v1', GKEY='caprisse-meta-v1', C=326.7;
+const brl=n=>'R$'+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ddmm=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const svc=t=>SERVICES[t]||SERVICES.mao;
+const sum=l=>l.reduce((s,e)=>s+e.valor,0);
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
-let entries = [];
-try { const raw = localStorage.getItem(KEY); if (raw) entries = JSON.parse(raw) || []; } catch(e) { entries = []; }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch(e) {} }
+let entries=[],goal=0;
+try{const r=localStorage.getItem(KEY);if(r)entries=JSON.parse(r)||[]}catch(e){entries=[]}
+try{goal=Number(localStorage.getItem(GKEY))||0}catch(e){goal=0}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}}
 
-let cur = iso(new Date());
-let month = cur.slice(0,7);
+let cur=iso(new Date()),month=cur.slice(0,7),lastId=null,tt=null;
 
-const $ = id => document.getElementById(id);
-function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function remove(id){ entries = entries.filter(i => i.id !== id); save(); render(); }
-function xbtn(id){ const x = el('button','x','×'); x.setAttribute('aria-label','Remover atendimento'); x.onclick = () => remove(id); return x; }
+function remove(id){entries=entries.filter(i=>i.id!==id);save();render()}
+function xbtn(id){const x=el('button','x','×');x.setAttribute('aria-label','Remover atendimento');x.onclick=()=>remove(id);return x}
+function breakdown(l){const c={};l.forEach(e=>{c[e.tipo]=(c[e.tipo]||0)+1});return Object.keys(SERVICES).filter(k=>c[k]).map(k=>c[k]+' '+SERVICES[k].plural).join(' · ')}
 
-function breakdown(list){
-  const c = {};
-  list.forEach(e => { c[e.tipo] = (c[e.tipo]||0) + 1; });
-  return Object.keys(SERVICES).filter(k => c[k]).map(k => c[k]+' '+SERVICES[k].plural).join(' · ');
+function renderWeek(){
+  const d=parse(cur),st=new Date(d);st.setDate(d.getDate()-d.getDay());
+  const box=$('week');box.textContent='';
+  for(let i=0;i<7;i++){
+    const dd=new Date(st);dd.setDate(st.getDate()+i);const ds=iso(dd);
+    const t=sum(entries.filter(e=>e.data===ds));
+    const b=el('button','chip'+(ds===cur?' on':'')+(ds===iso(new Date())?' today':''));
+    b.appendChild(el('span','w',dd.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','').slice(0,3)));
+    b.appendChild(el('b','',String(dd.getDate())));
+    b.appendChild(el('small','',t?String(Math.round(t)):''));
+    b.onclick=()=>{cur=ds;month=cur.slice(0,7);render()};
+    box.appendChild(b);
+  }
+  $('wlabel').textContent=d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  $('today').style.display=cur===iso(new Date())?'none':'inline';
 }
 
-function renderDay(){
-  const d = parse(cur);
-  $('dlabel').textContent = d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  $('today').style.display = cur === iso(new Date()) ? 'none' : 'inline';
-  const list = entries.filter(e => e.data === cur).sort((a,b) => a.hora.localeCompare(b.hora));
-  $('dcount').textContent = list.length;
-  $('dtotal').textContent = brl(list.reduce((s,e) => s + e.valor, 0));
-  const ul = $('dlist'); ul.textContent = '';
-  if (!list.length){ ul.appendChild(el('li','empty','Nenhum atendimento ainda. Toque em um serviço acima ♡')); return; }
-  list.forEach(e => {
-    const li = el('li','row');
-    const n = el('div','n'); n.appendChild(el('div','',svc(e.tipo).nome)); n.appendChild(el('div','t',e.hora));
-    li.appendChild(n); li.appendChild(el('div','v',brl(e.valor))); li.appendChild(xbtn(e.id));
-    ul.appendChild(li);
-  });
+function renderHero(){
+  const day=entries.filter(e=>e.data===cur),mon=entries.filter(e=>e.data.slice(0,7)===cur.slice(0,7));
+  $('dtotal').textContent=brl(sum(day));
+  $('rdate').textContent=cur===iso(new Date())?'hoje':parse(cur).toLocaleDateString('pt-BR',{day:'numeric',month:'short'});
+  $('dcount').textContent=day.length+(day.length===1?' atendimento':' atendimentos');
+  const mt=sum(mon),p=goal?Math.min(1,mt/goal):0;
+  $('ring').style.strokeDashoffset=C*(1-p);
+  $('rsub').textContent=goal?'No mês: '+brl(mt)+' de '+brl(goal):'No mês: '+brl(mt)+' · defina uma meta na aba Resumo';
+  const ul=$('dlist');ul.textContent='';
+  const l=day.sort((a,b)=>a.hora.localeCompare(b.hora));
+  if(!l.length){ul.appendChild(el('li','empty','Nenhum atendimento ainda. Toque em um serviço ♡'));return}
+  l.forEach(e=>{const li=el('li','row'),n=el('div','n');
+    n.appendChild(el('div','',svc(e.tipo).nome));n.appendChild(el('div','t',e.hora));
+    li.appendChild(n);li.appendChild(el('div','v',brl(e.valor)));li.appendChild(xbtn(e.id));ul.appendChild(li)});
 }
 
 function renderList(){
-  const list = entries.filter(e => e.data.slice(0,7) === month).sort((a,b) => (b.data+b.hora).localeCompare(a.data+a.hora));
-  const ul = $('llist'); ul.textContent = '';
-  if (!list.length){ ul.appendChild(el('li','empty','Nenhum atendimento neste mês.')); return; }
-  list.forEach(e => {
-    const li = el('li','row');
-    li.appendChild(el('div','n', ddmm(e.data)+' - '+e.hora+' - '+svc(e.tipo).label));
-    li.appendChild(el('div','v',brl(e.valor))); li.appendChild(xbtn(e.id));
-    ul.appendChild(li);
-  });
+  const l=entries.filter(e=>e.data.slice(0,7)===month).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+  const ul=$('llist');ul.textContent='';
+  if(!l.length){ul.appendChild(el('li','empty','Nenhum atendimento neste mês.'));return}
+  l.forEach(e=>{const li=el('li','row');
+    li.appendChild(el('div','n',ddmm(e.data)+' - '+e.hora+' - '+svc(e.tipo).label));
+    li.appendChild(el('div','v',brl(e.valor)));li.appendChild(xbtn(e.id));ul.appendChild(li)});
 }
 
 function renderSummary(){
-  const list = entries.filter(e => e.data.slice(0,7) === month);
-  $('mtotal').textContent = brl(list.reduce((s,e) => s + e.valor, 0));
-  $('mbreak').textContent = list.length ? list.length+' atendimentos · '+breakdown(list) : 'Sem atendimentos neste mês';
-  const box = $('mdays'); box.textContent = '';
-  [...new Set(list.map(e => e.data))].sort().reverse().forEach(ds => {
-    const dl = list.filter(e => e.data === ds);
-    const b = el('button','day');
+  const l=entries.filter(e=>e.data.slice(0,7)===month),mt=sum(l);
+  $('mtotal').textContent=brl(mt);
+  $('mbreak').textContent=l.length?l.length+' atendimentos · '+breakdown(l):'Sem atendimentos neste mês';
+  $('gbar').style.width=(goal?Math.min(100,mt/goal*100):0)+'%';
+  $('gtxt').textContent=goal?(mt>=goal?'Meta alcançada! 🎉':'Faltam '+brl(goal-mt)+' para a meta de '+brl(goal)):'Defina um valor para acompanhar o progresso.';
+  const box=$('mdays');box.textContent='';
+  [...new Set(l.map(e=>e.data))].sort().reverse().forEach(ds=>{
+    const dl=l.filter(e=>e.data===ds),b=el('button','day');
     b.appendChild(el('span','d',parse(ds).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric'})));
-    b.appendChild(el('span','c',dl.length+(dl.length === 1 ? ' atendimento' : ' atendimentos')));
-    b.appendChild(el('b','',brl(dl.reduce((s,e) => s + e.valor, 0))));
-    b.onclick = () => { cur = ds; showTab('registrar'); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    b.appendChild(el('span','c',dl.length+(dl.length===1?' atendimento':' atendimentos')));
+    b.appendChild(el('b','',brl(sum(dl))));
+    b.onclick=()=>{cur=ds;showTab('registrar');render();window.scrollTo({top:0,behavior:'smooth'})};
     box.appendChild(b);
   });
 }
 
 function render(){
-  const [y,m] = month.split('-').map(Number);
-  const lbl = new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
-  document.querySelectorAll('.ml').forEach(e => e.textContent = lbl);
-  renderDay(); renderList(); renderSummary();
+  const [y,m]=month.split('-').map(Number);
+  const lbl=new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  document.querySelectorAll('.ml').forEach(e=>e.textContent=lbl);
+  renderWeek();renderHero();renderList();renderSummary();
 }
 
 function showTab(t){
-  ['registrar','lista','resumo'].forEach(k => { $('tab-'+k).hidden = k !== t; });
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  ['registrar','lista','resumo'].forEach(k=>{$('tab-'+k).hidden=k!==t});
+  document.querySelectorAll('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  window.scrollTo({top:0});
 }
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('.dock button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-document.querySelectorAll('.svc').forEach(b => b.onclick = () => {
-  const t = b.dataset.t, now = new Date();
-  entries.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,6), data:cur, hora:pad(now.getHours())+':'+pad(now.getMinutes()), tipo:t, valor:SERVICES[t].valor});
-  month = cur.slice(0,7);
-  save(); render();
+function toast(msg){
+  $('tmsg').textContent=msg;$('toast').classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),5000);
+}
+$('tundo').onclick=()=>{if(lastId){remove(lastId);lastId=null}$('toast').classList.remove('show')};
+
+document.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.t,now=new Date(),id=Date.now()+'-'+Math.random().toString(36).slice(2,6);
+  entries.push({id,data:cur,hora:pad(now.getHours())+':'+pad(now.getMinutes()),tipo:t,valor:SERVICES[t].valor});
+  lastId=id;month=cur.slice(0,7);save();render();
+  const rc=$('ringc');rc.classList.remove('pop');void rc.offsetWidth;rc.classList.add('pop');
+  toast(SERVICES[t].nome+' registrado ✨ +'+brl(SERVICES[t].valor));
 });
 
-function shiftDay(n){ const d = parse(cur); d.setDate(d.getDate()+n); cur = iso(d); month = cur.slice(0,7); render(); }
-$('prev').onclick = () => shiftDay(-1);
-$('next').onclick = () => shiftDay(1);
-$('today').onclick = () => { cur = iso(new Date()); month = cur.slice(0,7); render(); };
-function shiftMonth(n){ const [y,m] = month.split('-').map(Number); const d = new Date(y,m-1+n,1); month = d.getFullYear()+'-'+pad(d.getMonth()+1); render(); }
-document.querySelectorAll('.mp').forEach(b => b.onclick = () => shiftMonth(-1));
-document.querySelectorAll('.mn').forEach(b => b.onclick = () => shiftMonth(1));
-
+function shiftWeek(n){const d=parse(cur);d.setDate(d.getDate()+7*n);cur=iso(d);month=cur.slice(0,7);render()}
+$('wprev').onclick=()=>shiftWeek(-1);$('wnext').onclick=()=>shiftWeek(1);
+$('today').onclick=()=>{cur=iso(new Date());month=cur.slice(0,7);render()};
+function shiftMonth(n){const [y,m]=month.split('-').map(Number),d=new Date(y,m-1+n,1);month=d.getFullYear()+'-'+pad(d.getMonth()+1);render()}
+document.querySelectorAll('.mp').forEach(b=>b.onclick=()=>shiftMonth(-1));
+document.querySelectorAll('.mn').forEach(b=>b.onclick=()=>shiftMonth(1));
+$('goalbtn').onclick=()=>{
+  const v=parseFloat(String($('goalin').value).replace(',','.'))||0;
+  goal=v>0?v:0;try{localStorage.setItem(GKEY,String(goal))}catch(e){}
+  $('goalin').value='';render();
+};
+if(goal)$('goalin').placeholder=String(goal);
 render();
 </script>
 </body>
