@@ -9,107 +9,128 @@
 <meta name="apple-mobile-web-app-title" content="Atendimentos">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%85%3C/text%3E%3C/svg%3E">
 <title>Caprisse · Meus atendimentos</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf7f2;--card:#ffffff;--ink:#1f4d57;--muted:#6f8a8f;--aqua:#4fa9b5;--aqua-soft:#e3f2f4;--blush:#f6dedb;--blush-ink:#9a5a63;--line:#ece3da;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fcf8f5;--card:#ffffff;--ink:#2f5a63;--muted:#85999d;--aqua:#6bb9c4;--aqua-soft:#e8f4f6;--blush:#f8e4e2;--blush-ink:#a8636d;--line:#f0e6df;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14262a;--card:#1c3338;--ink:#e6f3f4;--muted:#93b0b4;--aqua:#6cc3cf;--aqua-soft:#234349;--blush:#4a2f35;--blush-ink:#f0c4cb;--line:#2b464b;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#14262a;--card:#1c3338;--ink:#e6f3f4;--muted:#93b0b4;--aqua:#6cc3cf;--aqua-soft:#234349;--blush:#4a2f35;--blush-ink:#f0c4cb;--line:#2b464b;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.45}
-.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px}
-header{text-align:center;padding:8px 0 18px}
-.brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:600;letter-spacing:.04em;color:var(--aqua);margin:0;line-height:1}
-.tag{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;margin:0 0 4px}
-h2 em{color:var(--aqua);font-style:italic}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px rgba(79,169,181,.08)}
-.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.datebar button,.mbar button{border:1px solid var(--line);background:var(--aqua-soft);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+body{background:var(--bg);color:var(--ink);font-family:'Quicksand','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
+header{text-align:center;padding:6px 0 14px}
+.brand{font-family:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:3.2rem;font-weight:400;color:var(--aqua);margin:0;line-height:1.1}
+.tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:6px;background:var(--aqua-soft);padding:5px;border-radius:999px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;font-weight:600;padding:9px 4px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--aqua);box-shadow:0 2px 8px rgba(107,185,196,.2)}
+h2{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;font-size:2rem;color:var(--aqua);margin:0 0 8px;text-align:center;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(107,185,196,.1)}
+.datebar,.mbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.datebar button,.mbar button{border:0;background:var(--aqua-soft);color:var(--aqua);border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
 .datelabel{text-align:center;flex:1}
-.datelabel b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;text-transform:capitalize}
+.datelabel b,.mbar b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.45rem;text-transform:capitalize}
+.mbar{margin-bottom:12px}.mbar b{flex:1;text-align:center}
 .datelabel button{all:unset;cursor:pointer;color:var(--aqua);font-size:.8rem;text-decoration:underline}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.svc{border:0;border-radius:18px;padding:16px 8px;cursor:pointer;background:var(--aqua);color:#fff;font-family:inherit;font-size:1rem;font-weight:700;display:flex;flex-direction:column;gap:2px;align-items:center;transition:transform .08s}
+.svc{border:0;border-radius:20px;padding:15px 8px;cursor:pointer;background:var(--aqua);color:#fff;font-family:inherit;font-size:1.02rem;font-weight:600;display:flex;flex-direction:column;gap:1px;align-items:center;transition:transform .08s}
 .svc:active{transform:scale(.96)}
-.svc span{font-weight:600;font-size:.85rem;opacity:.92}
+.svc span{font-weight:500;font-size:.85rem;opacity:.95}
 .svc.both{grid-column:1/-1;background:var(--blush);color:var(--blush-ink)}
+.svc.promo{grid-column:1/-1;background:transparent;color:var(--blush-ink);border:1.5px dashed var(--blush-ink)}
 .stats{display:flex;gap:10px;margin-top:14px}
-.stat{flex:1;background:var(--aqua-soft);border-radius:16px;padding:12px;text-align:center}
-.stat small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
-.stat b{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem}
+.stat{flex:1;background:var(--aqua-soft);border-radius:18px;padding:12px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.06em}
+.stat b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.7rem}
 ul{list-style:none;margin:10px 0 0;padding:0}
-li.row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line)}
+li.row{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px dashed var(--line)}
 li.row:last-child{border-bottom:0}
 .row .n{flex:1}
 .row .t{color:var(--muted);font-size:.8rem}
-.row .v{font-weight:700}
+.row .v{font-weight:600;white-space:nowrap}
 .x{border:0;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer;width:32px;height:32px;border-radius:50%}
 .x:hover{background:var(--blush);color:var(--blush-ink)}
 .empty{color:var(--muted);text-align:center;padding:14px 0 4px;font-size:.95rem}
-.mbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.mbar b{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;text-transform:capitalize}
-.total{background:linear-gradient(135deg,var(--aqua),#7fc7d0);color:#fff;border-radius:18px;padding:16px;text-align:center}
-.total small{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;opacity:.9}
-.total b{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;line-height:1.1}
+.total{background:linear-gradient(135deg,var(--aqua),#9ad4db);color:#fff;border-radius:22px;padding:16px;text-align:center}
+.total small{display:block;font-size:.8rem;opacity:.95}
+.total b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:2.5rem;line-height:1.1}
 .total div{font-size:.85rem;opacity:.95;margin-top:4px}
-.day{display:flex;width:100%;align-items:center;gap:10px;padding:10px 6px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left;border-radius:10px}
+.day{display:flex;width:100%;align-items:center;gap:10px;padding:10px 6px;border:0;border-bottom:1px dashed var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left;border-radius:12px}
 .day:hover{background:var(--aqua-soft)}
 .day .d{flex:1;text-transform:capitalize}
 .day .c{color:var(--muted);font-size:.85rem}
 .foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:8px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <p class="brand">Caprisse</p>
-    <div class="tag">Meus atendimentos</div>
+    <div class="tag">meus atendimentos</div>
   </header>
 
-  <section class="card">
-    <div class="datebar">
-      <button id="prev" aria-label="Dia anterior">‹</button>
-      <div class="datelabel"><b id="dlabel"></b><button id="today">ir para hoje</button></div>
-      <button id="next" aria-label="Próximo dia">›</button>
+  <nav class="tabs">
+    <button class="on" data-tab="registrar">Registrar</button>
+    <button data-tab="lista">Atendimentos</button>
+    <button data-tab="resumo">Resumo</button>
+  </nav>
+
+  <section id="tab-registrar">
+    <div class="card">
+      <div class="datebar">
+        <button id="prev" aria-label="Dia anterior">‹</button>
+        <div class="datelabel"><b id="dlabel"></b><button id="today">ir para hoje</button></div>
+        <button id="next" aria-label="Próximo dia">›</button>
+      </div>
+      <div class="services">
+        <button class="svc" data-t="mao">Mão<span>R$16,00</span></button>
+        <button class="svc" data-t="pe">Pé<span>R$16,00</span></button>
+        <button class="svc both" data-t="pemao">Pé e Mão<span>R$32,00</span></button>
+        <button class="svc promo" data-t="promo">Pé e Mão · Promoção<span>R$26,50</span></button>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>atendimentos</small><b id="dcount">0</b></div>
+        <div class="stat"><small>total do dia</small><b id="dtotal">R$0,00</b></div>
+      </div>
+      <ul id="dlist"></ul>
     </div>
-    <div class="services">
-      <button class="svc" data-t="mao">Mão<span>R$ 16,00</span></button>
-      <button class="svc" data-t="pe">Pé<span>R$ 16,00</span></button>
-      <button class="svc both" data-t="pemao">Pé e Mão<span>R$ 32,00</span></button>
-    </div>
-    <div class="stats">
-      <div class="stat"><small>Atendimentos</small><b id="dcount">0</b></div>
-      <div class="stat"><small>Total do dia</small><b id="dtotal">R$ 0,00</b></div>
-    </div>
-    <ul id="dlist"></ul>
   </section>
 
-  <section class="card">
-    <h2>Quanto a Caprisse me <em>deve</em></h2>
-    <div class="mbar">
-      <button id="mprev" aria-label="Mês anterior">‹</button>
-      <b id="mlabel"></b>
-      <button id="mnext" aria-label="Próximo mês">›</button>
+  <section id="tab-lista" hidden>
+    <div class="card">
+      <h2>Atendimentos realizados</h2>
+      <div class="mbar"><button class="mp" aria-label="Mês anterior">‹</button><b class="ml"></b><button class="mn" aria-label="Próximo mês">›</button></div>
+      <ul id="llist"></ul>
     </div>
-    <div class="total"><small>Total do mês</small><b id="mtotal">R$ 0,00</b><div id="mbreak"></div></div>
-    <div id="mdays"></div>
   </section>
 
-  <p class="foot">Os dados ficam salvos neste aparelho. Use sempre o mesmo celular e navegador. ✨</p>
+  <section id="tab-resumo" hidden>
+    <div class="card">
+      <h2>Meu resumo do mês</h2>
+      <div class="mbar"><button class="mp" aria-label="Mês anterior">‹</button><b class="ml"></b><button class="mn" aria-label="Próximo mês">›</button></div>
+      <div class="total"><small>total a receber no mês</small><b id="mtotal">R$0,00</b><div id="mbreak"></div></div>
+      <div id="mdays"></div>
+    </div>
+  </section>
+
+  <p class="foot">Os dados ficam salvos neste aparelho. Use sempre o mesmo celular e navegador ♡</p>
 </div>
 
 <script>
 const SERVICES = {
-  mao:   {nome:'Mão',      valor:16, plural:'mão'},
-  pe:    {nome:'Pé',       valor:16, plural:'pé'},
-  pemao: {nome:'Pé e Mão', valor:32, plural:'pé e mão'}
+  mao:   {nome:'Mão',                 label:'mão',                 valor:16,   plural:'mão'},
+  pe:    {nome:'Pé',                  label:'pé',                  valor:16,   plural:'pé'},
+  pemao: {nome:'Pé e Mão',            label:'pé e mão',            valor:32,   plural:'pé e mão'},
+  promo: {nome:'Pé e Mão (promoção)', label:'pé e mão (promoção)', valor:26.5, plural:'pé e mão em promoção'}
 };
 const KEY = 'caprisse-atendimentos-v1';
-const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl = n => 'R$' + n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const ddmm = s => s.slice(8,10)+'/'+s.slice(5,7);
+const svc = t => SERVICES[t] || SERVICES.mao;
 
 let entries = [];
 try { const raw = localStorage.getItem(KEY); if (raw) entries = JSON.parse(raw) || []; } catch(e) { entries = []; }
@@ -120,11 +141,13 @@ let month = cur.slice(0,7);
 
 const $ = id => document.getElementById(id);
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function remove(id){ entries = entries.filter(i => i.id !== id); save(); render(); }
+function xbtn(id){ const x = el('button','x','×'); x.setAttribute('aria-label','Remover atendimento'); x.onclick = () => remove(id); return x; }
 
 function breakdown(list){
-  const c = {mao:0,pe:0,pemao:0};
-  list.forEach(e => { if (c[e.tipo] != null) c[e.tipo]++; });
-  return ['mao','pe','pemao'].filter(k => c[k]).map(k => c[k]+' '+SERVICES[k].plural).join(' · ');
+  const c = {};
+  list.forEach(e => { c[e.tipo] = (c[e.tipo]||0) + 1; });
+  return Object.keys(SERVICES).filter(k => c[k]).map(k => c[k]+' '+SERVICES[k].plural).join(' · ');
 }
 
 function renderDay(){
@@ -135,39 +158,55 @@ function renderDay(){
   $('dcount').textContent = list.length;
   $('dtotal').textContent = brl(list.reduce((s,e) => s + e.valor, 0));
   const ul = $('dlist'); ul.textContent = '';
-  if (!list.length){ const li = el('li','empty','Nenhum atendimento ainda. Toque em um serviço acima ♡'); ul.appendChild(li); return; }
+  if (!list.length){ ul.appendChild(el('li','empty','Nenhum atendimento ainda. Toque em um serviço acima ♡')); return; }
   list.forEach(e => {
     const li = el('li','row');
-    const n = el('div','n'); n.appendChild(el('div','',SERVICES[e.tipo].nome)); n.appendChild(el('div','t',e.hora));
-    li.appendChild(n);
-    li.appendChild(el('div','v',brl(e.valor)));
-    const x = el('button','x','×'); x.setAttribute('aria-label','Remover atendimento');
-    x.onclick = () => { entries = entries.filter(i => i.id !== e.id); save(); render(); };
-    li.appendChild(x);
+    const n = el('div','n'); n.appendChild(el('div','',svc(e.tipo).nome)); n.appendChild(el('div','t',e.hora));
+    li.appendChild(n); li.appendChild(el('div','v',brl(e.valor))); li.appendChild(xbtn(e.id));
     ul.appendChild(li);
   });
 }
 
-function renderMonth(){
-  const [y,m] = month.split('-').map(Number);
-  $('mlabel').textContent = new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+function renderList(){
+  const list = entries.filter(e => e.data.slice(0,7) === month).sort((a,b) => (b.data+b.hora).localeCompare(a.data+a.hora));
+  const ul = $('llist'); ul.textContent = '';
+  if (!list.length){ ul.appendChild(el('li','empty','Nenhum atendimento neste mês.')); return; }
+  list.forEach(e => {
+    const li = el('li','row');
+    li.appendChild(el('div','n', ddmm(e.data)+' - '+e.hora+' - '+svc(e.tipo).label));
+    li.appendChild(el('div','v',brl(e.valor))); li.appendChild(xbtn(e.id));
+    ul.appendChild(li);
+  });
+}
+
+function renderSummary(){
   const list = entries.filter(e => e.data.slice(0,7) === month);
   $('mtotal').textContent = brl(list.reduce((s,e) => s + e.valor, 0));
   $('mbreak').textContent = list.length ? list.length+' atendimentos · '+breakdown(list) : 'Sem atendimentos neste mês';
   const box = $('mdays'); box.textContent = '';
-  const days = [...new Set(list.map(e => e.data))].sort().reverse();
-  days.forEach(ds => {
+  [...new Set(list.map(e => e.data))].sort().reverse().forEach(ds => {
     const dl = list.filter(e => e.data === ds);
     const b = el('button','day');
     b.appendChild(el('span','d',parse(ds).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric'})));
     b.appendChild(el('span','c',dl.length+(dl.length === 1 ? ' atendimento' : ' atendimentos')));
     b.appendChild(el('b','',brl(dl.reduce((s,e) => s + e.valor, 0))));
-    b.onclick = () => { cur = ds; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    b.onclick = () => { cur = ds; showTab('registrar'); render(); window.scrollTo({top:0,behavior:'smooth'}); };
     box.appendChild(b);
   });
 }
 
-function render(){ renderDay(); renderMonth(); }
+function render(){
+  const [y,m] = month.split('-').map(Number);
+  const lbl = new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  document.querySelectorAll('.ml').forEach(e => e.textContent = lbl);
+  renderDay(); renderList(); renderSummary();
+}
+
+function showTab(t){
+  ['registrar','lista','resumo'].forEach(k => { $('tab-'+k).hidden = k !== t; });
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
 document.querySelectorAll('.svc').forEach(b => b.onclick = () => {
   const t = b.dataset.t, now = new Date();
@@ -180,9 +219,9 @@ function shiftDay(n){ const d = parse(cur); d.setDate(d.getDate()+n); cur = iso(
 $('prev').onclick = () => shiftDay(-1);
 $('next').onclick = () => shiftDay(1);
 $('today').onclick = () => { cur = iso(new Date()); month = cur.slice(0,7); render(); };
-function shiftMonth(n){ const [y,m] = month.split('-').map(Number); const d = new Date(y,m-1+n,1); month = d.getFullYear()+'-'+pad(d.getMonth()+1); renderMonth(); }
-$('mprev').onclick = () => shiftMonth(-1);
-$('mnext').onclick = () => shiftMonth(1);
+function shiftMonth(n){ const [y,m] = month.split('-').map(Number); const d = new Date(y,m-1+n,1); month = d.getFullYear()+'-'+pad(d.getMonth()+1); render(); }
+document.querySelectorAll('.mp').forEach(b => b.onclick = () => shiftMonth(-1));
+document.querySelectorAll('.mn').forEach(b => b.onclick = () => shiftMonth(1));
 
 render();
 </script>
