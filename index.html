@@ -104,6 +104,8 @@ li.row:last-child{border-bottom:0}
 .nextc{cursor:pointer;display:flex;gap:12px;align-items:center}
 .nextc .tm{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem}
 .nextc small{display:block;font-size:.72rem;color:var(--muted)}
+#bk-box{width:100%;min-height:90px;border:1px solid var(--line);background:var(--aqua-soft);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;font-size:.8rem;margin:10px 0}
+.bk2{background:var(--aqua-soft);color:var(--ink);box-shadow:none}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -184,6 +186,14 @@ li.row:last-child{border-bottom:0}
       <div class="goal"><input id="goalin" type="number" inputmode="decimal" min="0" step="10" placeholder="Ex.: 2000"><button id="goalbtn">Salvar</button></div>
       <div class="bar"><i id="gbar" style="width:0"></i></div>
       <div class="sub" id="gtxt" style="margin-top:6px;text-align:center"></div>
+    </div>
+    <div class="glass">
+      <div class="cap" style="text-align:center;margin-bottom:6px">Passar meus dados</div>
+      <div class="sub" style="text-align:center;margin-bottom:10px">Para levar o que está salvo aqui para outro lugar (por exemplo, do Safari para o app da tela inicial): toque em Copiar, abra o outro, cole na caixa e toque em Importar.</div>
+      <button class="addbtn" id="bk-copy" style="margin-bottom:8px">Copiar meus dados</button>
+      <textarea id="bk-box" placeholder="Cole aqui os dados copiados" aria-label="Dados para importar"></textarea>
+      <button class="addbtn bk2" id="bk-imp" style="margin-bottom:6px">Importar dados colados</button>
+      <div class="sub" id="bk-msg" style="text-align:center;min-height:1.2em"></div>
     </div>
   </section>
 </div>
@@ -397,6 +407,23 @@ $('goalbtn').onclick=()=>{
   $('goalin').value='';render();
 };
 if(goal)$('goalin').placeholder=String(goal);
+$('bk-copy').onclick=async()=>{
+  const txt=JSON.stringify({v:1,entries,appts,goal}),m=$('bk-msg');
+  try{await navigator.clipboard.writeText(txt);m.textContent='Dados copiados! Agora abra o outro app, cole na caixa e toque em Importar.'}
+  catch(e){$('bk-box').value=txt;$('bk-box').focus();$('bk-box').select();m.textContent='Segure o texto da caixa, escolha Copiar tudo e siga para o outro app.'}
+};
+$('bk-imp').onclick=()=>{
+  const m=$('bk-msg');let d;
+  try{d=JSON.parse($('bk-box').value.trim())}catch(e){m.textContent='Não consegui ler. Cole o texto inteiro que foi copiado.';return}
+  if(!d||!Array.isArray(d.entries)||!Array.isArray(d.appts)){m.textContent='Esse texto não parece ser dos seus dados.';return}
+  const eids=new Set(entries.map(e=>e.id)),aids=new Set(appts.map(a=>a.id));
+  const ne=d.entries.filter(e=>e&&e.id&&e.data&&e.hora&&e.tipo&&typeof e.valor==='number'&&!eids.has(e.id));
+  const na=d.appts.filter(a=>a&&a.id&&a.data&&a.hora&&a.nome&&!aids.has(a.id));
+  entries=entries.concat(ne);appts=appts.concat(na);
+  if(d.goal>0&&!goal){goal=Number(d.goal);try{localStorage.setItem(GKEY,String(goal))}catch(e){}}
+  save();saveA();render();$('bk-box').value='';
+  m.textContent=ne.length+' atendimentos e '+na.length+' clientes da agenda importados ✨';
+};
 render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
