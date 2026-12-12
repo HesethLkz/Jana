@@ -122,6 +122,11 @@ li.xform .sub{color:var(--blush-ink);min-height:1.1em;text-align:center}
   <header><p class="brand">Caprisse</p><div class="tag">meus atendimentos</div></header>
 
   <section id="tab-registrar">
+    <div class="glass" id="news" hidden style="text-align:center">
+      <div class="cap" id="news-t" style="margin-bottom:4px"></div>
+      <div id="news-p" style="font-size:.92rem;margin-bottom:10px"></div>
+      <button class="addbtn" id="news-ok" style="margin-bottom:0">Entendi ♡</button>
+    </div>
     <div class="glass">
       <div class="nav">
         <button class="arr wprev" aria-label="Semana anterior">‹</button>
@@ -462,7 +467,16 @@ $('bk-imp').onclick=()=>{
   save();saveA();render();$('bk-box').value='';
   m.textContent=ne.length+' atendimentos e '+na.length+' clientes da agenda importados ✨';
 };
-render();
+const VERSION='2026-12-adicional',VKEY='caprisse-versao-v1';
+const NOTES={t:'Novidade no seu app ✨',p:'Agora você pode anotar adicionais nos atendimentos! Depois de registrar, toque em “+ Adicional” (no aviso ou no botão ao lado do atendimento), escreva qual é e o valor. O total do dia e do mês já soma tudo.'};
+function showNews(){
+  let seen=null;try{seen=localStorage.getItem(VKEY)}catch(e){}
+  if(seen===VERSION)return;
+  if(!seen&&!entries.length&&!appts.length){try{localStorage.setItem(VKEY,VERSION)}catch(e){}return}
+  $('news-t').textContent=NOTES.t;$('news-p').textContent=NOTES.p;$('news').hidden=false;
+}
+$('news-ok').onclick=()=>{try{localStorage.setItem(VKEY,VERSION)}catch(e){}$('news').hidden=true};
+render();showNews();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
