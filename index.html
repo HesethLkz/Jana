@@ -83,7 +83,7 @@ li.row:last-child{border-bottom:0}
 .dock button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;font-weight:600;padding:8px 2px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
 .dock button i{font-style:normal;font-size:1.15rem;line-height:1.2}
 .dock button.on{background:linear-gradient(160deg,var(--aqua),var(--aqua2));color:#fff}
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg3);border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font-size:.88rem;font-weight:600;transition:.25s;z-index:30;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg3);border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font-size:.88rem;font-weight:600;transition:.25s;z-index:30;max-width:94%;flex-wrap:wrap;justify-content:center}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{border:0;border-radius:99px;background:var(--aqua);color:#fff;font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}
 .addbtn{width:100%;border:0;border-radius:999px;padding:14px;background:linear-gradient(135deg,var(--aqua),var(--aqua2));color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -106,6 +106,14 @@ li.row:last-child{border-bottom:0}
 .nextc small{display:block;font-size:.72rem;color:var(--muted)}
 #bk-box{width:100%;min-height:90px;border:1px solid var(--line);background:var(--aqua-soft);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;font-size:.8rem;margin:10px 0}
 .bk2{background:var(--aqua-soft);color:var(--ink);box-shadow:none}
+.exl{display:flex;align-items:center;gap:2px;font-size:.78rem;color:var(--blush-ink)}
+.xs{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 6px}
+.addx{border:0;background:var(--aqua-soft);color:var(--aqua);border-radius:99px;padding:3px 10px;font:inherit;font-size:.72rem;font-weight:600;cursor:pointer;margin-top:4px}
+li.xform{display:block;padding:8px 2px 12px;border-bottom:1px dashed var(--line)}
+li.xform input{width:100%;border:1px solid var(--line);background:var(--aqua-soft);color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;margin-bottom:6px}
+li.xform .sub{color:var(--blush-ink);min-height:1.1em;text-align:center}
+.xb{display:flex;gap:6px}.xb button{flex:1;border:0;border-radius:99px;padding:9px;font:inherit;font-weight:700;cursor:pointer;background:var(--aqua-soft);color:var(--ink)}
+.xb .pri{background:var(--aqua);color:#fff}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -204,7 +212,7 @@ li.row:last-child{border-bottom:0}
   <button data-tab="lista"><i>📋</i>Realizados</button>
   <button data-tab="resumo"><i>💎</i>Resumo</button>
 </nav>
-<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo">Desfazer</button></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo">Desfazer</button><button id="textra">+ Adicional</button></div>
 
 <script>
 const SERVICES = {
@@ -220,7 +228,9 @@ const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ddmm=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const svc=t=>SERVICES[t]||SERVICES.mao;
-const sum=l=>l.reduce((s,e)=>s+e.valor,0);
+const tot=e=>e.valor+(e.extras||[]).reduce((s,x)=>s+x.valor,0);
+const sum=l=>l.reduce((s,e)=>s+tot(e),0);
+const exTxt=l=>{const x=l.reduce((s,e)=>s+(e.extras||[]).reduce((a,y)=>a+y.valor,0),0);return x?' · adicionais '+brl(x):''};
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
@@ -256,6 +266,30 @@ function renderWeek(){
   document.querySelectorAll('.today').forEach(e=>e.style.display=cur===iso(new Date())?'none':'inline');
 }
 
+let addingFor=null;
+function extrasUI(n,e){
+  (e.extras||[]).forEach((x,i)=>{
+    const d=el('div','exl','+ adicional: '+x.nome+' · '+brl(x.valor)),b=el('button','xs','×');
+    b.setAttribute('aria-label','Remover adicional');
+    b.onclick=()=>{e.extras.splice(i,1);if(!e.extras.length)delete e.extras;save();render()};
+    d.appendChild(b);n.appendChild(d);
+  });
+  if(addingFor!==e.id){const b=el('button','addx','+ adicional');b.onclick=()=>{addingFor=e.id;render()};n.appendChild(b)}
+}
+function xformRow(ul,e){
+  if(addingFor!==e.id)return;
+  const li=el('li','xform'),d=el('input'),v=el('input'),err=el('div','sub',''),b=el('div','xb'),ok=el('button','pri','Salvar adicional'),no=el('button','','Cancelar');
+  d.placeholder='Qual adicional? (ex.: gel, decoração)';d.maxLength=40;v.placeholder='Valor (R$)';v.inputMode='decimal';
+  ok.onclick=()=>{
+    const val=parseFloat(String(v.value).replace(',','.'));
+    if(!d.value.trim()){err.textContent='Escreva qual é o adicional.';return}
+    if(isNaN(val)||val<0){err.textContent='Digite o valor do adicional.';return}
+    (e.extras=e.extras||[]).push({nome:d.value.trim(),valor:Math.round(val*100)/100});addingFor=null;save();render();
+  };
+  no.onclick=()=>{addingFor=null;render()};
+  b.append(ok,no);li.append(d,v,err,b);ul.appendChild(li);
+  setTimeout(()=>{if(d.offsetParent)d.focus()},0);
+}
 function renderHero(){
   const day=entries.filter(e=>e.data===cur),mon=entries.filter(e=>e.data.slice(0,7)===cur.slice(0,7));
   $('dtotal').textContent=brl(sum(day));
@@ -269,22 +303,21 @@ function renderHero(){
   if(!l.length){ul.appendChild(el('li','empty','Nenhum atendimento ainda. Toque em um serviço ♡'));return}
   l.forEach(e=>{const li=el('li','row'),n=el('div','n');
     n.appendChild(el('div','',svc(e.tipo).nome));n.appendChild(el('div','t',e.hora));
-    li.appendChild(n);li.appendChild(el('div','v',brl(e.valor)));li.appendChild(xbtn(e.id));ul.appendChild(li)});
+    extrasUI(n,e);li.appendChild(n);li.appendChild(el('div','v',brl(tot(e))));li.appendChild(xbtn(e.id));ul.appendChild(li);xformRow(ul,e)});
 }
 
 function renderList(){
   const l=entries.filter(e=>e.data.slice(0,7)===month).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
   const ul=$('llist');ul.textContent='';
   if(!l.length){ul.appendChild(el('li','empty','Nenhum atendimento neste mês.'));return}
-  l.forEach(e=>{const li=el('li','row');
-    li.appendChild(el('div','n',ddmm(e.data)+' - '+e.hora+' - '+svc(e.tipo).label));
-    li.appendChild(el('div','v',brl(e.valor)));li.appendChild(xbtn(e.id));ul.appendChild(li)});
+  l.forEach(e=>{const li=el('li','row'),n=el('div','n',ddmm(e.data)+' - '+e.hora+' - '+svc(e.tipo).label);
+    extrasUI(n,e);li.appendChild(n);li.appendChild(el('div','v',brl(tot(e))));li.appendChild(xbtn(e.id));ul.appendChild(li);xformRow(ul,e)});
 }
 
 function renderSummary(){
   const l=entries.filter(e=>e.data.slice(0,7)===month),mt=sum(l);
   $('mtotal').textContent=brl(mt);
-  $('mbreak').textContent=l.length?l.length+' atendimentos · '+breakdown(l):'Sem atendimentos neste mês';
+  $('mbreak').textContent=l.length?l.length+' atendimentos · '+breakdown(l)+exTxt(l):'Sem atendimentos neste mês';
   $('gbar').style.width=(goal?Math.min(100,mt/goal*100):0)+'%';
   $('gtxt').textContent=goal?(mt>=goal?'Meta alcançada! 🎉':'Faltam '+brl(goal-mt)+' para a meta de '+brl(goal)):'Defina um valor para acompanhar o progresso.';
   const box=$('mdays');box.textContent='';
@@ -380,11 +413,16 @@ function showTab(t){
 }
 document.querySelectorAll('.dock button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-function toast(msg,undo=true){$('tundo').hidden=!undo;
+function toast(msg,undo=true){$('tundo').hidden=!undo;$('textra').hidden=!undo;
   $('tmsg').textContent=msg;$('toast').classList.add('show');
   clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),5000);
 }
 $('tundo').onclick=()=>{if(lastId){remove(lastId);lastId=null}$('toast').classList.remove('show')};
+$('textra').onclick=()=>{
+  $('toast').classList.remove('show');if(!lastId)return;
+  addingFor=lastId;showTab('registrar');render();
+  const f=document.querySelector('#tab-registrar .xform');if(f)f.scrollIntoView({block:'center'});
+};
 
 document.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{
   const t=b.dataset.t,now=new Date(),id=Date.now()+'-'+Math.random().toString(36).slice(2,6);
